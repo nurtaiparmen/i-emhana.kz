@@ -1,0 +1,21 @@
+{% for app in page_obj %}
+<tr>
+    <td>{{ app.patient.full_name }}</td>
+    <td>{{ app.patient.iin }}</td>
+    <td>{{ app.doctor.full_name }}</td>
+    <td>{{ app.date_time|date:"d.m.Y H:i" }}</td>
+    <td>
+        {% if app.status == 'pending' %}
+            <span class="badge bg-warning">Ожидает</span>
+        {% elif app.status == 'completed' %}
+            <span class="badge bg-success">Завершен</span>
+        {% else %}
+            <span class="badge bg-danger">Отменен</span>
+        {% endif %}
+    </td>
+</tr>
+{% empty %}
+<tr>
+    <td colspan="5" class="text-center text-muted py-4">По вашему запросу записей не найдено</td>
+</tr>
+{% endfor %}
